@@ -10,6 +10,16 @@ def uipage(request):
     movie_details={
         "title":"Allu Movie",
         "Moviename":" Bunny",
-        "Year": "1222"
+        "Year":2002,
+        'sucess':True
     }
-    return render(request,'hello.html',movie_details)
+
+    movie_list = {
+    "movies": [
+        {"titles": "Allu Movie", "Movienames": "Bunny", "Years": 2022, "success": True},
+        {"titles": "Another Movie", "Movienames": "Ram", "Years": 2010, "success": False},
+        {"titles": "New Hit", "Movienames": "Sai", "Years": 2025, "success": True}
+    ]
+}
+
+    return render(request,'hello.html',movie_list)

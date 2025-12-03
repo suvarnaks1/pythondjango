@@ -4,9 +4,25 @@
 
 <h1>Hello World!</h1>
 <p>Welcome to my first Django project!</p>
-<h1>Title :{{title}}</h1>
-<h2>Movie name:{{Moviename}}</h2>
-<h3>Year:{{Year}}</h3>
+
+<h1>Title: {{ title }}</h1>
+<h2>Movie name: {{ Moviename }}</h2>
+<h3>Year: {{ Year }}</h3>
+
+{% if sucess %}
+  <p>The movie was a success at that time.</p>
+{% elif Year > 2000 %}
+  <p>The movie is recent but not a confirmed success.</p>
+{% else %}
+  <p>The movie was not a success.</p>
+{% endif %}
+
+
+{% for x in movies %}
+    <h2>Title: {{ x.titles }}</h2>
+    <p>Movie name: {{ x.Movienames }}</p>
+    <p>Year: {{ x.Years }}</p>
+{% endfor %}
 
 </body>
 </html>
